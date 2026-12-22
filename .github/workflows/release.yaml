@@ -18,6 +18,8 @@ env:
 jobs:
   build:
     runs-on: next-stickies-runner
+    # Public repo + self-hosted runner: never run pull requests from forks (untrusted code on the homelab).
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: write
     steps:
